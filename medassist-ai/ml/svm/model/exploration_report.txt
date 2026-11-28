@@ -1,0 +1,134 @@
+=== 1. SHAPE AND COLUMNS ===
+File: C:\Users\Sanjitha Reddy\internship-MedAssist\MedAssist Project\medassist-ai\datasets\DiseaseAndSymptoms.csv
+Shape (rows, columns): (4920, 18)
+Target column: Disease
+Symptom columns (17): Symptom_1 ... Symptom_17
+
+=== 2. MISSING VALUES (empty cells) ===
+Disease          0
+Symptom_1        0
+Symptom_2        0
+Symptom_3        0
+Symptom_4      348
+Symptom_5     1206
+Symptom_6     1986
+Symptom_7     2652
+Symptom_8     2976
+Symptom_9     3228
+Symptom_10    3408
+Symptom_11    3726
+Symptom_12    4176
+Symptom_13    4416
+Symptom_14    4614
+Symptom_15    4680
+Symptom_16    4728
+Symptom_17    4848
+
+Empty symptom cells: 46992 of 83640 (56.2%)
+Rows with a missing disease name: 0
+
+=== 3. DUPLICATES ===
+Exact duplicate rows in the raw file: 4616
+Duplicates after cleaning (same disease + same SET of symptoms, any order): 4616 of 4920 rows
+Unique (disease, symptom-set) rows: 304
+Symptom sets that appear under MORE THAN ONE disease: 0
+
+=== 4. DISEASES (target labels) ===
+Unique diseases: 41
+Rows per disease: min=120, max=120, median=120
+
+Disease distribution (all rows, before removing duplicates):
+disease
+Fungal infection                          120
+Allergy                                   120
+GERD                                      120
+Chronic cholestasis                       120
+Drug Reaction                             120
+Peptic ulcer diseae                       120
+AIDS                                      120
+Diabetes                                  120
+Gastroenteritis                           120
+Bronchial Asthma                          120
+Hypertension                              120
+Migraine                                  120
+Cervical spondylosis                      120
+Paralysis (brain hemorrhage)              120
+Jaundice                                  120
+Malaria                                   120
+Chicken pox                               120
+Dengue                                    120
+Typhoid                                   120
+hepatitis A                               120
+Hepatitis B                               120
+Hepatitis C                               120
+Hepatitis D                               120
+Hepatitis E                               120
+Alcoholic hepatitis                       120
+Tuberculosis                              120
+Common Cold                               120
+Pneumonia                                 120
+Dimorphic hemmorhoids(piles)              120
+Heart attack                              120
+Varicose veins                            120
+Hypothyroidism                            120
+Hyperthyroidism                           120
+Hypoglycemia                              120
+Osteoarthristis                           120
+Arthritis                                 120
+(vertigo) Paroymsal Positional Vertigo    120
+Acne                                      120
+Urinary tract infection                   120
+Psoriasis                                 120
+Impetigo                                  120
+
+Unique rows per disease (after removing duplicates):
+disease
+Migraine                                  10
+Chicken pox                               10
+Dengue                                    10
+Hepatitis D                               10
+Diabetes                                   9
+Jaundice                                   9
+Typhoid                                    9
+hepatitis A                                9
+Hepatitis B                                9
+Hepatitis E                                9
+Tuberculosis                               9
+Common Cold                                9
+Pneumonia                                  9
+Hyperthyroidism                            9
+Hypoglycemia                               9
+Chronic cholestasis                        8
+Malaria                                    8
+Alcoholic hepatitis                        8
+Varicose veins                             8
+Hypothyroidism                             8
+GERD                                       7
+Peptic ulcer diseae                        7
+Bronchial Asthma                           7
+Hepatitis C                                7
+Osteoarthristis                            7
+(vertigo) Paroymsal Positional Vertigo     7
+Psoriasis                                  7
+Drug Reaction                              6
+Hypertension                               6
+Cervical spondylosis                       6
+Dimorphic hemmorhoids(piles)               6
+Arthritis                                  6
+Impetigo                                   6
+Fungal infection                           5
+Allergy                                    5
+AIDS                                       5
+Gastroenteritis                            5
+Paralysis (brain hemorrhage)               5
+Heart attack                               5
+Acne                                       5
+Urinary tract infection                    5
+
+=== 5. SYMPTOMS ===
+Unique symptom spellings in the raw file: 132
+Unique symptoms after cleaning (spaces/case fixed): 131
+Symptoms per row: min=3, max=17, mean=7.45
+
+All cleaned symptom names:
+abdominal_pain, abnormal_menstruation, acidity, acute_liver_failure, altered_sensorium, anxiety, back_pain, belly_pain, blackheads, bladder_discomfort, blister, blood_in_sputum, bloody_stool, blurred_and_distorted_vision, breathlessness, brittle_nails, bruising, burning_micturition, chest_pain, chills, cold_hands_and_feets, coma, congestion, constipation, continuous_feel_of_urine, continuous_sneezing, cough, cramps, dark_urine, dehydration, depression, diarrhoea, dischromic_patches, distention_of_abdomen, dizziness, drying_and_tingling_lips, enlarged_thyroid, excessive_hunger, extra_marital_contacts, family_history, fast_heart_rate, fatigue, fluid_overload, foul_smell_of_urine, headache, high_fever, hip_joint_pain, history_of_alcohol_consumption, increased_appetite, indigestion, inflammatory_nails, internal_itching, irregular_sugar_level, irritability, irritation_in_anus, itching, joint_pain, knee_pain, lack_of_concentration, lethargy, loss_of_appetite, loss_of_balance, loss_of_smell, malaise, mild_fever, mood_swings, movement_stiffness, mucoid_sputum, muscle_pain, muscle_wasting, muscle_weakness, nausea, neck_pain, nodal_skin_eruptions, obesity, pain_behind_the_eyes, pain_during_bowel_movements, pain_in_anal_region, painful_walking, palpitations, passage_of_gases, patches_in_throat, phlegm, polyuria, prominent_veins_on_calf, puffy_face_and_eyes, pus_filled_pimples, receiving_blood_transfusion, receiving_unsterile_injections, red_sore_around_nose, red_spots_over_body, redness_of_eyes, restlessness, runny_nose, rusty_sputum, scurring, shivering, silver_like_dusting, sinus_pressure, skin_peeling, skin_rash, slurred_speech, small_dents_in_nails, spinning_movements, spotting_urination, stiff_neck, stomach_bleeding, stomach_pain, sunken_eyes, sweating, swelled_lymph_nodes, swelling_joints, swelling_of_stomach, swollen_blood_vessels, swollen_extremeties, swollen_legs, throat_irritation, toxic_look_(typhos), ulcers_on_tongue, unsteadiness, visual_disturbances, vomiting, watering_from_eyes, weakness_in_limbs, weakness_of_one_body_side, weight_gain, weight_loss, yellow_crust_ooze, yellow_urine, yellowing_of_eyes, yellowish_skin

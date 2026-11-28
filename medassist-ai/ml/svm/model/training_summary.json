@@ -1,0 +1,57 @@
+{
+  "data_file": "C:\\Users\\Sanjitha Reddy\\internship-MedAssist\\MedAssist Project\\medassist-ai\\datasets\\DiseaseAndSymptoms.csv",
+  "data_info": {
+    "raw_rows": 4920,
+    "symptom_columns": 17,
+    "dropped_missing_disease": 0,
+    "dropped_no_symptoms": 0,
+    "duplicates_found": 4616,
+    "duplicates_removed": 4616,
+    "final_rows": 304
+  },
+  "drop_duplicates": true,
+  "n_diseases": 41,
+  "n_symptom_features": 131,
+  "train_rows": 243,
+  "test_rows": 61,
+  "cv_folds": 4,
+  "cv_results": {
+    "LinearSVC (C=0.1)": {
+      "cv_accuracy": 1.0,
+      "cv_f1_macro": 1.0
+    },
+    "LinearSVC (C=1)": {
+      "cv_accuracy": 1.0,
+      "cv_f1_macro": 1.0
+    },
+    "LinearSVC (C=10)": {
+      "cv_accuracy": 1.0,
+      "cv_f1_macro": 1.0
+    },
+    "SVC rbf (C=1)": {
+      "cv_accuracy": 1.0,
+      "cv_f1_macro": 1.0
+    },
+    "SVC rbf (C=10)": {
+      "cv_accuracy": 1.0,
+      "cv_f1_macro": 1.0
+    }
+  },
+  "chosen_model": "LinearSVC (C=0.1)",
+  "model_params": {
+    "C": "0.1",
+    "class_weight": "None",
+    "dual": "auto",
+    "fit_intercept": "True",
+    "intercept_scaling": "1",
+    "loss": "squared_hinge",
+    "max_iter": "20000",
+    "multi_class": "ovr",
+    "penalty": "l2",
+    "random_state": "42",
+    "tol": "0.0001",
+    "verbose": "0"
+  },
+  "random_state": 42,
+  "sklearn_version": "1.9.1"
+}

@@ -4,3 +4,8 @@ __pycache__/
 /backend/*.db
 /frontend/node_modules/
 /frontend/.next/
+
+# MedAssist AI - SVM local and generated files
+/medassist-ai/ml/svm/.venv/
+/medassist-ai/datasets/*.csv
+/medassist-ai/ml/svm/model/test_split.joblib
