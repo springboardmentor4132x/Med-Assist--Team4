@@ -4,6 +4,7 @@ import { useAuth } from "../AuthContext";
 const CARDS = {
   patient: [
     ["/profile", "My Profile", "View and update your personal details"],
+    ["/risk-assessment", "Risk Assessment", "Get a preliminary risk category for a saved symptom assessment"],
     ["/history", "Medical History", "Record conditions, allergies, medications"],
     ["/sharing", "Share Records", "Choose which doctors/clinics can see your history"],
   ],

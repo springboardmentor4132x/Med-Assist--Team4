@@ -11,6 +11,8 @@ from .database import Base, SessionLocal, engine
 from .models import User
 from .routers import access, admin, auth, history, symptoms, users
 from .security import hash_password
+from risk_assessment import models as risk_models  # noqa: F401  (registers the risk_assessments table)
+from risk_assessment.router import router as risk_router  # Module 4 (served under /api/v1/risk-assessments)
 
 log = logging.getLogger("medassist")
 
@@ -47,6 +49,7 @@ app.add_middleware(
 
 for r in (auth.router, users.router, history.router, access.router, admin.router, symptoms.router):
     app.include_router(r)
+app.include_router(risk_router, prefix="/api")
 
 
 @app.get("/api/health", tags=["System"])
