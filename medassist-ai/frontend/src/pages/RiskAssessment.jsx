@@ -6,7 +6,6 @@ const DISCLAIMER =
   "MedAssist AI is an educational prototype and does not provide a medical diagnosis. Its predictions and risk assessments " +
   "should not replace advice from a qualified healthcare professional. Seek urgent medical care for emergency symptoms.";
 
-// Display labels for the values the backend returns (the backend decides the values; this only words them).
 const CATEGORY = {
   LOW: ["Low", "ra-cat-low"],
   MODERATE: ["Moderate", "ra-cat-moderate"],
@@ -31,7 +30,6 @@ const when = (iso) => {
   return Number.isNaN(d.getTime()) ? "Unknown date" : d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 };
 
-/** "" -> null (not provided). Otherwise a whole number inside [min, max], or an error message. */
 function parseOptional(text, min, max, what) {
   const t = String(text ?? "").trim();
   if (t === "") return { value: null };
@@ -44,11 +42,11 @@ function parseOptional(text, min, max, what) {
 export default function RiskAssessment() {
   const [list, setList] = useState({ loading: true, error: "", items: [] });
   const [selectedId, setSelectedId] = useState("");
-  const [details, setDetails] = useState({}); // { symptomName: { intensity: "", duration: "" } }
-  const [submitted, setSubmitted] = useState(false); // show validation messages only after the first attempt
+  const [details, setDetails] = useState({});
+  const [submitted, setSubmitted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [runError, setRunError] = useState("");
-  const [result, setResult] = useState(null); // { data, reused }
+  const [result, setResult] = useState(null);
   const busyRef = useRef(false);
   const seqRef = useRef(0);
   const resultRef = useRef(null);
@@ -66,7 +64,7 @@ export default function RiskAssessment() {
 
   const choose = (id) => {
     if (busyRef.current) return;
-    seqRef.current += 1; // anything still in flight belongs to the previous selection
+    seqRef.current += 1;
     setSelectedId(id);
     setDetails({});
     setSubmitted(false);
@@ -76,7 +74,6 @@ export default function RiskAssessment() {
 
   const setField = (name, field, value) => setDetails((d) => ({ ...d, [name]: { ...(d[name] || {}), [field]: value } }));
 
-  // Validation of every entered value.
   const parsed = useMemo(() => {
     const out = {};
     for (const name of selected?.selected_symptoms || []) {
@@ -99,7 +96,7 @@ export default function RiskAssessment() {
 
   const run = async (e) => {
     e.preventDefault();
-    if (busyRef.current || !selected) return; // blocks double clicks / double Enter
+    if (busyRef.current || !selected) return;
     setSubmitted(true);
     setRunError("");
     if (hasErrors) return;
@@ -140,7 +137,6 @@ export default function RiskAssessment() {
         </p>
       </header>
 
-      {/* Step 1 */}
       <section className="card" aria-labelledby="ra-step1">
         <h2 id="ra-step1"><span className="ra-step">1</span> Choose a saved symptom assessment</h2>
         {list.loading && <p className="muted" role="status">Loading your symptom assessments…</p>}
@@ -182,7 +178,6 @@ export default function RiskAssessment() {
         )}
       </section>
 
-      {/* Step 2 */}
       {selected && (
         <form className="card" onSubmit={run} noValidate aria-labelledby="ra-step2">
           <h2 id="ra-step2"><span className="ra-step">2</span> Add details <span className="muted ra-optional">(optional)</span></h2>
@@ -239,7 +234,6 @@ export default function RiskAssessment() {
         </form>
       )}
 
-      {/* Step 3 */}
       {result && <ResultView ref={resultRef} data={result.data} reused={result.reused} />}
 
       <aside className="ra-disclaimer" role="note" aria-label="Medical disclaimer">
@@ -248,7 +242,6 @@ export default function RiskAssessment() {
     </div>
   );
 }
-
 
 const ResultView = forwardRef(function ResultView({ data, reused }, ref) {
   const [catLabel, catClass] = CATEGORY[data.risk_category] || CATEGORY.UNKNOWN;
@@ -333,6 +326,18 @@ const ResultView = forwardRef(function ResultView({ data, reused }, ref) {
       </div>
 
       <Prediction status={data.prediction_status} summary={data.prediction_summary} />
+
+      <div className="card">
+        <h3>Next Step: Preliminary Care &amp; Lifestyle Guidance</h3>
+        <p className="muted">
+          Generate structured healthcare, preventive care, lifestyle, and follow-up guidance based on this assessment.
+        </p>
+        <div className="actions">
+          <Link to={`/recommendations?risk_assessment_id=${data.assessment_id}`}>
+            <button type="button">View Treatment &amp; Care Recommendations</button>
+          </Link>
+        </div>
+      </div>
 
       <p className="muted ra-meta">
         Methodology {data.methodology_version} · {data.validation_status} · Saved {when(data.created_at)}

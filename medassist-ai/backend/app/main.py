@@ -5,14 +5,17 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 
-from . import models  # noqa: F401  (registers tables)
+from . import models  # noqa: F401  (registers Module 1 & 2 tables)
 from .config import ADMIN_EMAIL, ADMIN_NAME, ADMIN_PASSWORD, CORS_ORIGINS
 from .database import Base, SessionLocal, engine
 from .models import User
 from .routers import access, admin, auth, history, symptoms, users
 from .security import hash_password
-from risk_assessment import models as risk_models  # noqa: F401  (registers the risk_assessments table)
-from risk_assessment.router import router as risk_router  # Module 4 (served under /api/v1/risk-assessments)
+from risk_assessment import models as risk_models  # noqa: F401  (registers risk_assessments table)
+from risk_assessment.router import router as risk_router  # Module 4 (/api/v1/risk-assessments)
+from treatment_recommendation import models as rec_models  # noqa: F401  (registers Module 5 tables)
+from treatment_recommendation.knowledge_base import ensure_seeded
+from treatment_recommendation.router import router as recommendation_router  # Module 5 (/api/recommendations)
 
 log = logging.getLogger("medassist")
 
@@ -34,10 +37,11 @@ async def lifespan(app: FastAPI):
             )
             db.commit()
             log.warning("Default admin created: %s", ADMIN_EMAIL)
+        ensure_seeded(db)
     yield
 
 
-app = FastAPI(title="MedAssist AI - User Management", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="MedAssist AI", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -50,6 +54,7 @@ app.add_middleware(
 for r in (auth.router, users.router, history.router, access.router, admin.router, symptoms.router):
     app.include_router(r)
 app.include_router(risk_router, prefix="/api")
+app.include_router(recommendation_router)
 
 
 @app.get("/api/health", tags=["System"])
