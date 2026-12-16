@@ -12,19 +12,22 @@ from .models import User
 from .routers import access, admin, auth, history, symptoms, users
 from .security import hash_password
 from risk_assessment import models as risk_models  # noqa: F401  (registers risk_assessments table)
-from risk_assessment.router import router as risk_router  # Module 4 (/api/v1/risk-assessments)
+from risk_assessment.router import prediction_router, router as risk_router  # Module 3 & 4
 from treatment_recommendation import models as rec_models  # noqa: F401  (registers Module 5 tables)
 from treatment_recommendation.knowledge_base import ensure_seeded
 from treatment_recommendation.router import router as recommendation_router  # Module 5 (/api/recommendations)
 from health_reports import models as report_models  # noqa: F401  (registers health_reports table)
 from health_reports.router import router as health_reports_router  # Module 6 (/api/health-reports)
+from analytics import models as analytics_models  # noqa: F401  (registers api_performance_logs table)
+from analytics.middleware import PerformanceLoggingMiddleware
+from analytics.router import router as analytics_router  # Module 7 (/api/analytics)
 
 log = logging.getLogger("medassist")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    Base.metadata.create_all(bind=engine)  # creates tables on first run
+    Base.metadata.create_all(bind=engine)  # creates all tables on first run
     with SessionLocal() as db:
         if not db.execute(select(User.id).where(User.email == ADMIN_EMAIL.lower())).first():
             db.add(
@@ -52,12 +55,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(PerformanceLoggingMiddleware)
 
 for r in (auth.router, users.router, history.router, access.router, admin.router, symptoms.router):
     app.include_router(r)
 app.include_router(risk_router, prefix="/api")
+app.include_router(prediction_router, prefix="/api")
 app.include_router(recommendation_router)
 app.include_router(health_reports_router)
+app.include_router(analytics_router)
 
 
 @app.get("/api/health", tags=["System"])

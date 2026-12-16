@@ -139,8 +139,8 @@ def build_report_pdf(report: HealthReport) -> bytes:
     )
     story.append(t_patient)
 
-    # Section B: Symptom Analysis (Module 2)
-    story.append(_p("B. Symptom Analysis (Module 2)", section_style))
+    # Section B: Symptom Analysis
+    story.append(_p("B. Symptom Analysis", section_style))
     sym_list = symptoms.get("selected_symptoms") or []
     if sym_list:
         formatted_syms = ", ".join(_fmt_label(s) for s in sym_list)
@@ -148,8 +148,8 @@ def build_report_pdf(report: HealthReport) -> bytes:
     else:
         story.append(_p("No individual symptom names were recorded in this snapshot.", muted_style))
 
-    # Section C: Disease Prediction (Module 3)
-    story.append(_p("C. Disease Prediction (Module 3)", section_style))
+    # Section C: Disease Prediction
+    story.append(_p("C. Disease Prediction", section_style))
     pred_items = prediction.get("predictions") or []
     if prediction.get("prediction_status") == "available" and pred_items:
         pred_rows = [[_p("Rank", body_style), _p("Disease Pattern", body_style), _p("Model Output", body_style)]]
@@ -177,8 +177,8 @@ def build_report_pdf(report: HealthReport) -> bytes:
 
     story.append(_p(prediction.get("limitation_note") or "", muted_style))
 
-    # Section D: Risk Assessment (Module 4)
-    story.append(_p("D. Risk Assessment (Module 4)", section_style))
+    # Section D: Risk Assessment
+    story.append(_p("D. Risk Assessment", section_style))
     if risk.get("emergency_flag"):
         story.append(
             _p(
@@ -215,13 +215,12 @@ def build_report_pdf(report: HealthReport) -> bytes:
     for g in risk.get("guidance") or []:
         story.append(_p(f"• {g}", body_style))
 
-    # Section E: Treatment Recommendations (Module 5)
-    story.append(_p("E. Preliminary Care & Lifestyle Recommendations (Module 5)", section_style))
+    # Section E: Treatment Recommendations
+    story.append(_p("E. Preliminary Care & Lifestyle Recommendations", section_style))
     if not recs.get("available"):
         story.append(
             _p(
-                recs.get("unavailable_reason")
-                or "No Module 5 recommendations were stored for this assessment.",
+                "No preliminary care or lifestyle recommendations were recorded for this assessment.",
                 muted_style,
             )
         )
