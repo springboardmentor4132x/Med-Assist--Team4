@@ -13,6 +13,7 @@ import AdminUsers from "./pages/AdminUsers";
 import SymptomAnalysis from "./pages/SymptomAnalysis";
 import RiskAssessment from "./pages/RiskAssessment";
 import TreatmentRecommendation from "./pages/TreatmentRecommendation";
+import HealthReports from "./pages/HealthReports";
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/symptoms" element={<ProtectedRoute><SymptomAnalysis /></ProtectedRoute>} />
         <Route path="/risk-assessment" element={<ProtectedRoute roles={["patient"]}><RiskAssessment /></ProtectedRoute>} />
         <Route path="/recommendations" element={<ProtectedRoute roles={["patient"]}><TreatmentRecommendation /></ProtectedRoute>} />
+        <Route path="/health-reports" element={<ProtectedRoute roles={["patient"]}><HealthReports /></ProtectedRoute>} />
         <Route path="/history" element={<ProtectedRoute roles={["patient"]}><MedicalHistory /></ProtectedRoute>} />
         <Route path="/sharing" element={<ProtectedRoute roles={["patient"]}><Sharing /></ProtectedRoute>} />
         <Route path="/patients" element={<ProtectedRoute roles={["doctor", "clinic"]}><Patients /></ProtectedRoute>} />

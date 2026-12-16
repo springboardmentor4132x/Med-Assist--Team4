@@ -16,6 +16,8 @@ from risk_assessment.router import router as risk_router  # Module 4 (/api/v1/ri
 from treatment_recommendation import models as rec_models  # noqa: F401  (registers Module 5 tables)
 from treatment_recommendation.knowledge_base import ensure_seeded
 from treatment_recommendation.router import router as recommendation_router  # Module 5 (/api/recommendations)
+from health_reports import models as report_models  # noqa: F401  (registers health_reports table)
+from health_reports.router import router as health_reports_router  # Module 6 (/api/health-reports)
 
 log = logging.getLogger("medassist")
 
@@ -55,6 +57,7 @@ for r in (auth.router, users.router, history.router, access.router, admin.router
     app.include_router(r)
 app.include_router(risk_router, prefix="/api")
 app.include_router(recommendation_router)
+app.include_router(health_reports_router)
 
 
 @app.get("/api/health", tags=["System"])
