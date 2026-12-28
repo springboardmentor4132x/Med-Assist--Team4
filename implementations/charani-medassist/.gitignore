@@ -1,0 +1,139 @@
+# ——— Python ———
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.so
+*.pyc
+.env
+backend/.env
+backend/venv/
+backend/.venv/
+backend/*.db
+backend/test_*.db
+
+# ——— Node / React ———
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+
+# ——— ML models (large binary files — distribute separately) ———
+ml/models/*.pkl
+
+# ——— IDE ———
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ——— Logs ———
+*.log
+logs/
+
+# ——— Secrets ———
+*.pem
+*.key
+*.p12
+secrets/
+
+
+# Additional environment files
+.env.*
+!.env.example
+
+# Python environments
+venv/
+.venv/
+
+# Database files
+*.sqlite
+*.sqlite3
+*.db
+
+# ML generated artifacts
+ml/models/
+
+# Test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor and operating-system files
+*.bak
+*.tmp
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+venv/
+.venv/
+backend/venv/
+backend/.venv/
+
+# Build files
+dist/
+build/
+
+# Node / React
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# ML generated models
+ml/models/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo/
+
+# Logs
+*.log
+logs/
+
+# Secrets and certificates
+*.pem
+*.key
+*.p12
+secrets/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.bak
+*.tmp
+# Required MedAssist ML model artifacts
+!ml/models/
+!ml/models/disease_svm.pkl
+!ml/models/feature_columns.pkl
+!ml/models/label_encoder.pkl
+!ml/models/model_metadata.json
