@@ -13,6 +13,9 @@ from .routers import access, admin, auth, history, symptoms, users
 from .security import hash_password
 from risk_assessment import models as risk_models  # noqa: F401  (registers the risk_assessments table)
 from risk_assessment.router import router as risk_router  # Module 4 (served under /api/v1/risk-assessments)
+from treatment_recommendation import models as rec_models  # noqa: F401  (registers Module 5 tables)
+from treatment_recommendation.knowledge_base import ensure_seeded
+from treatment_recommendation.router import router as recommendation_router  # Module 5 (/api/recommendations)
 
 log = logging.getLogger("medassist")
 
@@ -34,6 +37,7 @@ async def lifespan(app: FastAPI):
             )
             db.commit()
             log.warning("Default admin created: %s", ADMIN_EMAIL)
+        ensure_seeded(db)
     yield
 
 
@@ -50,6 +54,7 @@ app.add_middleware(
 for r in (auth.router, users.router, history.router, access.router, admin.router, symptoms.router):
     app.include_router(r)
 app.include_router(risk_router, prefix="/api")
+app.include_router(recommendation_router)
 
 
 @app.get("/api/health", tags=["System"])
