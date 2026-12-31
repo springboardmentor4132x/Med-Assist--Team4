@@ -16,6 +16,7 @@ export default function Navbar() {
       {user ? (
         <>
           <Link to="/">Dashboard</Link>
+          <Link to="/analytics">Analytics</Link>
           <Link to="/profile">Profile</Link>
           <Link to="/symptoms">Symptoms</Link>
           {user.role === "patient" && <Link to="/risk-assessment">Risk Assessment</Link>}

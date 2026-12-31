@@ -14,6 +14,7 @@ import SymptomAnalysis from "./pages/SymptomAnalysis";
 import RiskAssessment from "./pages/RiskAssessment";
 import TreatmentRecommendation from "./pages/TreatmentRecommendation";
 import HealthReports from "./pages/HealthReports";
+import AnalyticsDashboard from "./pages/AnalyticsDashboard";
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+        <Route path="/analytics" element={<ProtectedRoute><AnalyticsDashboard /></ProtectedRoute>} />
         <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
         <Route path="/symptoms" element={<ProtectedRoute><SymptomAnalysis /></ProtectedRoute>} />
         <Route path="/risk-assessment" element={<ProtectedRoute roles={["patient"]}><RiskAssessment /></ProtectedRoute>} />
